@@ -1,6 +1,6 @@
 ---
 title: "Powered Knee Prosthesis"
-summary: "How can a powered knee recognize a step when the wearer slows down or pauses?"
+summary: "At Michigan’s Precision Systems Design Laboratory, I worked with Prof. Shorya Awtar on a powered knee prosthesis. I combined thigh motion and foot-pressure measurements to estimate gait phase and adjust knee assistance."
 discipline: "Wearable robotics"
 role: "Graduate research assistant"
 organization: "Stride Robotics · University of Michigan"
@@ -18,14 +18,6 @@ video:
   height: 960
 ---
 
-## Estimating a step
+During slow walking, the thigh can pass through the same angle as the foot takes weight and again as it leaves the ground. I used pressure at the heel and forefoot to tell those events apart. The estimated phase of the step sets the stiffness and damping of the powered knee.
 
-A thigh-mounted inertial sensor gives the controller a useful picture of a leg in motion. When the wearer slows down or stops, similar thigh angles can occur at different points in the gait cycle. The assistance needed at those points can differ.
-
-## My contribution
-
-I developed gait-phase estimation and variable-impedance control software and integrated foot-pressure signals with the thigh sensor. Heel and forefoot contact gave the controller another cue for transitions. I also built Python and MATLAB tools for calibration, logging and offline analysis.
-
-## Validation
-
-I supported bench tests and limited walking trials. With angle, current and speed on the same time axis, I could trace a sudden change in actuator demand back to what the reference and joint were doing at that instant. The tests helped us investigate transitions and startup repeatability. Clinical outcomes would require a different evaluation.
+I wrote the calibration and logging tools in Python and MATLAB and helped run bench tests and walking trials. During testing, I plotted measured knee angle alongside the controller’s reference, motor current and speed. Viewing them on a common time axis let me trace a change in actuator demand back to the motion that prompted it.

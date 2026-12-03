@@ -1,6 +1,6 @@
 ---
 title: "Adaptive Cruise Control"
-summary: "Switching between speed tracking and distance control as a lead vehicle changes speed or enters the lane."
+summary: "For a model predictive control course at Michigan, I implemented a disturbance observer for adaptive cruise control. My teammates and I compared four controllers as a simulated vehicle switched between cruising and following."
 discipline: "Model predictive control"
 role: "Disturbance-observer MPC developer"
 organization: "University of Michigan · Course project team"
@@ -14,14 +14,6 @@ github: "https://github.com/skywalker5748/Adaptive-MPC-Curise-Control"
 figures: [{"file":"acc_disturbance_observer.webp","alt":"Time histories from the disturbance-observer cruise-control simulation.","caption":"My MATLAB simulation of the disturbance-observer controller. Read the traces across the lead-vehicle change to see how the response settles after a mode switch."}]
 ---
 
-## The control problem
+A car cruising at its set speed has to respond differently when a slower vehicle cuts into its lane. In MATLAB, I incorporated an estimate of the lead vehicle’s motion into the prediction model so the controller could adjust acceleration while enforcing the spacing constraint.
 
-When the road is clear, the vehicle tracks a requested speed. When a slower vehicle cuts in, the available gap becomes the binding constraint. Our course team compared four constrained control formulations across changes in lead-vehicle behavior.
-
-## My contribution
-
-I implemented the disturbance-observer model predictive controller in MATLAB and generated its simulation plots. The observer estimates sustained mismatch in the prediction model. I also wrote the simulation setup and contributed to the team comparison.
-
-## Validation
-
-We tested cruise-to-following transitions and changes in the lead vehicle’s motion. All four formulations respected the constraints in the evaluated simulations. The observer recovered promptly after a disturbance, with some fluctuation around switching. The incremental formulation produced the smoothest actuation.
+I set up the simulations and plotted how the observer-based controller responded to changes in traffic. All four designs met the constraints in the scenarios we tested. The observer-based design recovered quickly after a disturbance, with some fluctuation at the mode switch. The incremental design gave the smoothest acceleration profile.

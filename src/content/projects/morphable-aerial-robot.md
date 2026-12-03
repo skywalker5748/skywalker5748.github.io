@@ -1,6 +1,6 @@
 ---
 title: "Morphable Aerial Robot"
-summary: "Tracking a flight path while the aircraft changes shape and external airflow disturbs its motion."
+summary: "I work with Prof. Vasileios Tzoumas at the University of Michigan on trajectory tracking for aerial robots that change shape in flight. I built Python simulations to study how the controller responds to changes in vehicle dynamics and external airflow."
 discipline: "Aerial robotics"
 role: "Graduate research assistant"
 organization: "Intelligent Robotics and Autonomy Laboratory · University of Michigan"
@@ -18,14 +18,6 @@ video:
 figures: [{"file":"iral_trajectory.webp","alt":"Three-dimensional reference and observed flight trajectories with start and end markers.","caption":"A representative trajectory from the project’s public overview. The reference and observed paths can be compared along the same three axes."}]
 ---
 
-## Flight with changing geometry
+As the aircraft changes shape, the same control input can produce a different motion. I combined online updates to the vehicle model with nonlinear control and set up repeatable tests on randomized reference paths under disturbances.
 
-A controller that predicts motion from a fixed vehicle model faces a challenge when the aircraft changes shape. Airflow adds a second source of deviation from the planned path.
-
-## My contribution
-
-Working with Professor Vasileios Tzoumas at Michigan, I built Python simulation pipelines for randomized trajectories and perturbations. I connected online model updates with nonlinear control and set up repeatable trajectory tests.
-
-## Validation
-
-I evaluated tracking, robustness and real-time feasibility across the test scenarios. Comparing the observed path with the same reference after each perturbation helped isolate where the tracking error developed. The figure below shows one representative path from the public project overview.
+I compared the simulated flight path with the reference to see where the two diverged, and checked whether the control updates could run in real time. The video shows the lab’s indoor flight test from two camera angles. The trajectory plot shows a reference path and the corresponding tracking result.
