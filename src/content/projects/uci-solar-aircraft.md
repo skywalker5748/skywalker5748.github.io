@@ -9,7 +9,7 @@ cover: "cover_solar.webp"
 alt: "The solar aircraft on the flight line with its wing, propeller and tail visible."
 caption: "The team’s aircraft on the flight line. Power delivery and avionics had to be checked together before takeoff."
 kind: "photo"
-figures: [{"file":"solar_workshop.webp","alt":"Aircraft assemblies laid out on workbenches during the full-scale prototype build.","caption":"Full-scale integration in the workshop before the aircraft moved to the field."},{"file":"solar_flight.webp","alt":"Solar aircraft flying above the hills near the runway.","caption":"The team’s aircraft in flight during field validation."}]
+figures: [{"file":"solar_workshop.webp","alt":"Components of the updated aircraft laid out on workbenches.","caption":"Our team is integrating the systems on an updated version of the aircraft in the workshop."},{"file":"solar_flight.webp","alt":"Solar aircraft flying above the hills near the runway.","caption":"The team’s aircraft in flight during field validation."}]
 ---
 
 The solar array’s operating point shifts as sunlight changes. I integrated a maximum-power-point-tracking charge controller into the power system and helped connect the power electronics and propulsion hardware.

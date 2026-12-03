@@ -2,8 +2,6 @@
 title: "Adaptive Cruise Control"
 summary: "For a model predictive control course at Michigan, I implemented a disturbance observer for adaptive cruise control. My teammates and I compared four controllers as a simulated vehicle switched between cruising and following."
 discipline: "Model predictive control"
-role: "Disturbance-observer MPC developer"
-organization: "University of Michigan · Course project team"
 order: 3
 featured: 3
 cover: "acc_system.webp"
