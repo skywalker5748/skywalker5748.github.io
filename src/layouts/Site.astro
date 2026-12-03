@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '../styles/site.css';
+import { email, invitation, profiles } from '../data/site';
+import GitHubIcon from '../assets/icons/github.svg';
+import LinkedInIcon from '../assets/icons/linkedin.svg';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const nav = [['Home', '/'], ['About', '/about/'], ['Projects', '/projects/']];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <title>{title === 'Home' ? 'Tianyou Xu · Robotics & Controls' : title + ' · Tianyou Xu'}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast"><div class="wrap mast-inner">
+      <a class="identity" href="/" aria-label="Tianyou Xu, home"><span class="monogram" aria-hidden="true">TX</span><span>Tianyou Xu</span></a>
+      <nav aria-label="Main navigation">{nav.map(([name, href]) => <a href={href} aria-current={path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'location' : undefined}>{name}</a>)}</nav>
+    </div></header>
+    <main id="main" class="wrap" tabindex="-1"><slot /></main>
+    <footer id="contact" tabindex="-1" aria-label="Contact">
+      <div class="wrap footer-inner">
+        <p>{invitation}</p>
+        <div class="contact-links">
+          <a class="email-link" href={'mailto:' + email}>{email}</a>
+          <a class="social-icon" href={profiles.GitHub} aria-label="GitHub" title="GitHub"><GitHubIcon aria-hidden="true" focusable="false" /></a>
+          <a class="social-icon" href={profiles.LinkedIn} aria-label="LinkedIn" title="LinkedIn"><LinkedInIcon aria-hidden="true" focusable="false" /></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

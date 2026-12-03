@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Figure from '../../components/Figure.astro';
+import RoverDemo from '../../components/RoverDemo.astro';
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map(project => ({ params: { slug: project.id }, props: { project } }));
+}
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+---
+<Site title={p.title} description={p.summary}>
+  <article class="case">
+    <a class="back" href="/projects/">← All Projects</a>
+    <header class="case-head"><p class="meta">{p.discipline}</p><h1>{p.title}</h1><p class="lead">{p.summary}</p>
+      <dl class="facts"><div><dt>My role</dt><dd>{p.role}</dd></div><div><dt>Team</dt><dd>{p.organization}</dd></div></dl>
+    </header>
+    {p.video && <figure class="project-film">
+      <video autoplay muted loop playsinline controls preload="metadata"
+        width={p.video.width} height={p.video.height}
+        poster={'/media/' + p.video.poster} aria-label={p.video.caption}>
+        <source src={'/media/' + p.video.file} type="video/mp4" />
+        <a href={'/media/' + p.video.file}>Open video</a>
+      </video>
+      <figcaption>{p.video.caption}</figcaption>
+    </figure>}
+    {p.roverDemo && <RoverDemo />}
+    {!p.video && !p.roverDemo && <Figure file={p.cover} alt={p.alt} caption={p.caption} photo={p.kind === 'photo'} />}
+    <div class="prose"><Content /></div>
+    {(p.video || p.roverDemo) && <Figure file={p.cover} alt={p.alt} caption={p.caption} photo={p.kind === 'photo'} />}
+    {p.figures?.map(f => <Figure {...f} />)}
+    <div class="case-links"><a class="text-link" href="/projects/">← All Projects</a>{p.github && <a class="button outline" href={p.github}>View on GitHub ↗</a>}</div>
+  </article>
+</Site>

@@ -1,0 +1,9 @@
+---
+interface Props { file: string; alt: string; caption: string; photo?: boolean }
+const { file, alt, caption, photo = false } = Astro.props;
+const src = '/media/' + file;
+---
+<figure class:list={['evidence', { photograph: photo }]}>
+  <a href={src} aria-label={'Open full-size image: ' + alt}><img {src} {alt} loading="lazy" decoding="async" /></a>
+  <figcaption>{caption}</figcaption>
+</figure>

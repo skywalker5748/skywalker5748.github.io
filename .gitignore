@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.work/
+
+# Local planning notes and source-file references
+/AGENTS.md
+/agent.md
+/WEBSITE_PLAN.md

@@ -1,0 +1,22 @@
+---
+import Site from '../layouts/Site.astro';
+import { resume } from '../data/site';
+import skills from '../data/skills.json';
+---
+<Site title="About" description="Tianyou Xu’s education, research in robotics and controls, engineering experience, and interests outside the lab.">
+  <header class="page-head"><h1>About me</h1><p>I study how robots can use sensor feedback to decide how to move.</p></header>
+  <div class="about-sections">
+    <section><h2>Education</h2><div><h3>University of Michigan</h3><p>M.S. in Mechanical Engineering, in progress · Ann Arbor, Michigan</p><h3>University of California, Irvine</h3><p>B.S. in Mechanical Engineering, 2025 · Irvine, California</p></div></section>
+    <section><h2>Research &amp; Experience</h2><div>
+      <h3>Intelligent Robotics and Autonomy Laboratory</h3><p>At Michigan, I work with Professor Vasileios Tzoumas on trajectory tracking for <a href="/projects/morphable-aerial-robot/">morphable aerial robots</a>. I build simulations to test how the vehicle responds to changing geometry and disturbances.</p>
+      <h3>Stride Robotics</h3><p>In the Precision Systems Design Laboratory, I developed gait-phase estimation and impedance control for a <a href="/projects/powered-knee-prosthesis/">powered knee prosthesis</a> and supported bench and walking tests.</p>
+      <h3>Wang Laboratory</h3><p>At UC Irvine, I worked with Professor Xizheng Wang on high-entropy electrolytes for lithium batteries. I prepared samples and compared their conductivity and stability at elevated temperatures.</p>
+      <h3>National Institute of Metrology, China</h3><p>As a mechanical engineering intern, I built a small-angle calibration setup combining an air-bearing rotary table with a fiber-optic interferometer and automated measurement collection.</p>
+    </div></section>
+    <section id="skills"><h2>Technical Skills</h2><dl class="skills">
+      {Object.entries(skills).map(([category, items]) => <div><dt>{category}</dt><dd>{items}</dd></div>)}
+    </dl></section>
+    <section><h2>Outside the lab</h2><p>I enjoy playing badminton and hiking.</p></section>
+  </div>
+  <div class="download-line"><a href={resume} class="button outline" download>Download Résumé ↓</a></div>
+</Site>

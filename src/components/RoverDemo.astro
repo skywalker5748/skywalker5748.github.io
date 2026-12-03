@@ -1,0 +1,99 @@
+<figure class="rover-demo">
+  <div class="demo-panels" role="img" aria-label="The camera centers the bottle as the rover turns. The rover approaches, closes its two gripper fingers around the bottle, lifts it, and reverses with it.">
+    <div class="demo-panel">
+      <span class="panel-label">Camera view</span>
+      <svg viewBox="0 0 260 194" aria-hidden="true">
+        <path d="M130 29V178" stroke="#8599ad" stroke-dasharray="4 5" />
+        <path d="M15 159H245" stroke="#c3d1dd" />
+        <ellipse data-shadow cx="179" cy="153" rx="12" ry="3" fill="#a7b8c6" />
+        <g data-bottle transform="translate(179 153) scale(.7)">
+          <path d="M-5 -63H5V-51L12 -42Q14 -39 14 -33V-5Q14 0 9 0H-9Q-14 0 -14 -5V-33Q-14 -39 -12 -42L-5 -51Z" fill="#d0e5ed" stroke="#244761" stroke-width="2.5" />
+          <rect x="-6" y="-68" width="12" height="7" rx="2" fill="#17365d" />
+          <path d="M-13 -29H13V-15H-13Z" fill="#498092" />
+        </g>
+        <g data-clamp fill="none" stroke="#17365d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path data-left-finger d="M77 185L94 160V142" />
+          <path data-right-finger d="M183 185L166 160V142" />
+        </g>
+      </svg>
+    </div>
+    <div class="demo-panel">
+      <span class="panel-label">Overhead view</span>
+      <svg viewBox="0 0 260 194" aria-hidden="true">
+        <path d="M101 155L146 58" stroke="#96acbc" stroke-dasharray="4 5" />
+        <g data-rover transform="translate(101 155)">
+          <path d="M0 -22L-22 -65H22Z" fill="#bdd2df" opacity=".5" />
+          <g fill="#25394d"><rect x="-22" y="-18" width="8" height="13" rx="2" /><rect x="14" y="-18" width="8" height="13" rx="2" /><rect x="-22" y="7" width="8" height="13" rx="2" /><rect x="14" y="7" width="8" height="13" rx="2" /></g>
+          <rect x="-16" y="-21" width="32" height="44" rx="5" fill="#17365d" />
+          <rect x="-8" y="-13" width="16" height="15" rx="2" fill="#8da4b9" />
+          <path d="M0 -19V-29" stroke="#415c72" stroke-width="6" />
+          <path data-jaws d="M0 -28L-13 -33V-49M0 -28L13 -33V-49" fill="none" stroke="#17365d" stroke-width="4" stroke-linejoin="round" />
+        </g>
+        <circle data-target cx="146" cy="58" r="5" fill="#498092" stroke="#203d4e" stroke-width="1.5" />
+      </svg>
+    </div>
+  </div>
+  <figcaption><strong>Concept animation.</strong> The rover aligns with the bottle, drives within reach, closes its gripper, and lifts the bottle before backing away.</figcaption>
+</figure>
+
+<script>
+  const ease = (time: number, start: number, end: number) => {
+    const u = Math.min(1, Math.max(0, (time - start) / (end - start)));
+    return u * u * (3 - 2 * u);
+  };
+
+  for (const demo of document.querySelectorAll<HTMLElement>('.rover-demo')) {
+    const part = (name: string) => demo.querySelector<SVGElement>('[data-' + name + ']')!;
+    const rover = part('rover'), jaws = part('jaws'), target = part('target');
+    const bottle = part('bottle'), shadow = part('shadow');
+    const left = part('left-finger'), right = part('right-finger');
+    const panels = demo.querySelector<HTMLElement>('.demo-panels')!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const range = Math.hypot(45, 97);
+    const dx = 45 / range, dy = -97 / range;
+
+    function draw(t: number) {
+      const turn = ease(t, .04, .23), approach = ease(t, .24, .46);
+      const grip = ease(t, .47, .59), lift = ease(t, .60, .72);
+      const reverse = 23 * ease(t, .75, .93);
+      const travel = (range - 43) * approach - reverse;
+      const angle = turn * Math.atan2(45, 97) * 180 / Math.PI;
+      rover.setAttribute('transform', 'translate(' + (101 + dx * travel) + ' ' + (155 + dy * travel) + ') rotate(' + angle + ')');
+      const gap = 13 - 6.6 * grip;
+      jaws.setAttribute('d', 'M0 -28L-' + gap + ' -33V-49M0 -28L' + gap + ' -33V-49');
+      target.setAttribute('cx', String(146 - dx * reverse));
+      target.setAttribute('cy', String(58 - dy * reverse));
+
+      const center = 130 + 49 * (1 - turn);
+      const scale = .7 + .4 * approach;
+      const ground = 153 + 4 * approach;
+      bottle.setAttribute('transform', 'translate(' + center + ' ' + (ground - 29 * lift) + ') scale(' + scale + ')');
+      shadow.setAttribute('cx', String(center));
+      shadow.setAttribute('cy', String(ground + 1));
+      shadow.setAttribute('opacity', String(.78 - .47 * lift));
+      const spread = 36 - 18 * grip;
+      const contactY = 140 - 29 * lift;
+      left.setAttribute('d', 'M77 193L' + (130 - spread) + ' ' + (contactY + 14) + 'V' + (contactY - 5));
+      right.setAttribute('d', 'M183 193L' + (130 + spread) + ' ' + (contactY + 14) + 'V' + (contactY - 5));
+      panels.style.setProperty('--scene-opacity', String(Math.min(ease(t, 0, .04), 1 - ease(t, .95, 1))));
+    }
+
+    let frame = 0, elapsed = 0, last = 0, visible = false;
+    function tick(now: number) {
+      if (last) elapsed += now - last;
+      last = now;
+      draw(elapsed % 9600 / 9600);
+      frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (motion.matches) draw(.74);
+      else if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(demo);
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  }
+</script>

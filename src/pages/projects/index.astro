@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { portfolio } from '../../data/site';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Site title="Projects" description="Six engineering projects in wearable robotics, autonomous systems, model predictive control, reinforcement learning and solar flight.">
+  <header class="page-head"><h1>Projects</h1><p>Control software, sensing and hardware integration across six engineering projects.</p></header>
+  <section class="project-grid" aria-label="All projects">{projects.map(project => <ProjectCard {project} />)}</section>
+  <div class="download-line"><a class="button outline" href={portfolio} download>Download Engineering Portfolio (PDF) <span aria-hidden="true">↓</span></a></div>
+</Site>
