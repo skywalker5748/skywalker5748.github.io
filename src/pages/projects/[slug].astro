@@ -16,7 +16,10 @@ const { Content } = await render(project);
   <article class="case">
     <a class="back" href="/projects/">← All Projects</a>
     <header class="case-head"><p class="meta">{p.discipline}</p><h1>{p.title}</h1><p class="lead">{p.summary}</p>
-      <dl class="facts"><div><dt>My role</dt><dd>{p.role}</dd></div><div><dt>Team</dt><dd>{p.organization}</dd></div></dl>
+      {(p.role || p.organization) && <dl class="facts">
+        {p.role && <div><dt>My role</dt><dd>{p.role}</dd></div>}
+        {p.organization && <div><dt>Team</dt><dd>{p.organization}</dd></div>}
+      </dl>}
     </header>
     {p.video && <figure class="project-film">
       <video autoplay muted loop playsinline controls preload="metadata"

@@ -6,5 +6,5 @@ const p = project.data;
 ---
 <a href={'/projects/' + project.id + '/'} class="project-card">
   <div class:list={['card-image', p.kind]}><img src={'/media/' + p.cover} alt={p.alt} loading="lazy" decoding="async" /></div>
-  <div class="card-copy"><p class="meta">{p.discipline}</p><h3>{p.title} <span class="arrow" aria-hidden="true">↗</span></h3><p>{p.summary}</p><small>{p.role}</small></div>
+  <div class="card-copy"><p class="meta">{p.discipline}</p><h3>{p.title} <span class="arrow" aria-hidden="true">↗</span></h3><p>{p.summary}</p>{p.role && <small>{p.role}</small>}</div>
 </a>

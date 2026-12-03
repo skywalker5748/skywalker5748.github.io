@@ -15,9 +15,8 @@ video:
   caption: "Two camera views of the morphable aerial robot during an indoor flight test."
   width: 1280
   height: 720
-figures: [{"file":"iral_trajectory.webp","alt":"Three-dimensional reference and observed flight trajectories with start and end markers.","caption":"A representative trajectory from the project’s public overview. The reference and observed paths can be compared along the same three axes."}]
 ---
 
 As the aircraft changes shape, the same control input can produce a different motion. I combined online updates to the vehicle model with nonlinear control and set up repeatable tests on randomized reference paths under disturbances.
 
-I compared the simulated flight path with the reference to see where the two diverged, and checked whether the control updates could run in real time. The video shows the lab’s indoor flight test from two camera angles. The trajectory plot shows a reference path and the corresponding tracking result.
+I compared the simulated flight path with the reference to see where the two diverged, and checked whether the control updates could run in real time. The video shows the lab’s indoor flight test from two camera angles.
