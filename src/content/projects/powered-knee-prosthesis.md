@@ -16,6 +16,10 @@ video:
   caption: "Walking trial with the powered knee prosthesis between parallel bars."
   width: 540
   height: 960
+figures:
+  - file: stride-demo-day.webp
+    alt: Three Stride Robotics team members stand behind a table displaying the powered knee prototype.
+    caption: Our Stride Robotics team with the powered knee prototype at Impact Venture Demo Day.
 ---
 
 During slow walking, the thigh can pass through the same angle as the foot takes weight and again as it leaves the ground. I used pressure at the heel and forefoot to tell those events apart. The estimated phase of the step sets the stiffness and damping of the powered knee.

@@ -44,7 +44,7 @@ h3 { font-size: 1.27rem; line-height: 1.25; letter-spacing: -.032em; font-weight
 .button:hover { background: #0e2745; }
 .button.outline { background: white; color: var(--ink); border-color: #bccbda; }
 .button.outline:hover { background: var(--ice); border-color: #8597ac; }
-.portrait img { width: 100%; height: auto; border-radius: 9px; box-shadow: 7px 7px 0 #e0e6ed; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center bottom; border-radius: 9px; box-shadow: 7px 7px 0 #e0e6ed; }
 figcaption { color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .portrait figcaption { margin-top: 1rem; max-width: 32ch; }
 .selected { border-top: 1px solid var(--line); padding: 2.2rem 0 1rem; }
